@@ -1600,7 +1600,7 @@ export interface SiteSetting {
  */
 export interface Feature {
   id: number;
-  siteTheme?: ('emerald' | 'midnight' | 'onyx' | 'plum') | null;
+  siteTheme?: ('emerald' | 'midnight' | 'onyx' | 'plum' | 'christmas') | null;
   /**
    * When on, every public page shows the maintenance notice instead. Search engines are told the site is temporarily unavailable, so your rankings are kept.
    */

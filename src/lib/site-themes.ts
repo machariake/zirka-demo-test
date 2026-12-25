@@ -48,6 +48,17 @@ export const SITE_THEMES = [
     card: "#fffcfa",
     line: "rgba(38, 20, 43, 0.14)",
   },
+  {
+    id: "christmas",
+    name: "Christmas & Evergreen",
+    description: "Festive pine green, cranberry crimson and champagne gold with gentle snowfall.",
+    hero: "#0b2a1e",
+    accent: "#b52333",
+    secondary: "#c99a3b",
+    paper: "#faf7f2",
+    card: "#ffffff",
+    line: "rgba(18, 43, 33, 0.14)",
+  },
 ] as const;
 
 export type SiteThemeId = (typeof SITE_THEMES)[number]["id"];

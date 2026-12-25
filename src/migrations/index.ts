@@ -13,6 +13,7 @@ import * as migration_20260928_201100_floating_whatsapp_and_translation from './
 import * as migration_20260928_235141_social_account_links from './20260928_235141_social_account_links';
 import * as migration_20261114_191500_update_one_off_website_pricing from './20261114_191500_update_one_off_website_pricing';
 import * as migration_20261120_011500_social_media_and_website_stripe_pricing from './20261120_011500_social_media_and_website_stripe_pricing';
+import * as migration_20261225_131500_christmas_theme from './20261225_131500_christmas_theme';
 
 export const migrations = [
   {
@@ -89,5 +90,10 @@ export const migrations = [
     up: migration_20261120_011500_social_media_and_website_stripe_pricing.up,
     down: migration_20261120_011500_social_media_and_website_stripe_pricing.down,
     name: '20261120_011500_social_media_and_website_stripe_pricing'
+  },
+  {
+    up: migration_20261225_131500_christmas_theme.up,
+    down: migration_20261225_131500_christmas_theme.down,
+    name: '20261225_131500_christmas_theme'
   },
 ];

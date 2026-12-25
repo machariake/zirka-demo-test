@@ -140,11 +140,11 @@ export default async function PrivacyPage() {
 
           <h2>Our hosting and network providers</h2>
           <p>
-            The site is hosted by Vercel and served through Cloudflare, which protect it and make
-            it load faster. Like any network provider, they handle your IP address in order to
-            deliver the page to you. Cloudflare also measures visits with Cloudflare Web Analytics,
-            which it describes as not using cookies and not tracking you across other websites.
-            Their own privacy policies apply to that processing.
+            The site is hosted on dedicated cloud servers and served through Cloudflare, which
+            protect it and make it load faster. Like any network provider, they handle your IP
+            address in order to deliver the page to you. Cloudflare also measures visits with
+            Cloudflare Web Analytics, which it describes as not using cookies and not tracking you
+            across other websites. Their own privacy policies apply to that processing.
           </p>
 
           <h2>Protecting the site from abuse</h2>
