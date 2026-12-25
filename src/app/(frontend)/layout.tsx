@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Urbanist } from "next/font/google";
 import BlackNovBanner from "@/components/BlackNovBanner";
 import ChristmasThemeLayer from "@/components/ChristmasThemeLayer";
@@ -30,6 +30,10 @@ const urbanist = Urbanist({
  * site shortly after saving, without a page hitting the database on every visit.
  */
 export const revalidate = 300;
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+};
 
 const description =
   "Zirka Digital Solutions is a digital marketing agency running performance media, SEO, social, and web experience for growing brands.";
@@ -85,7 +89,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <meta name="color-scheme" content="light dark" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

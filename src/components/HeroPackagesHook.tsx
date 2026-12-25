@@ -17,9 +17,11 @@ export type QuickPackage = {
 export default function HeroPackagesHook({
   socialPlans,
   websitePackages,
+  badgeLabel = "Quick Start · Launch in 24h",
 }: {
   socialPlans: QuickPackage[];
   websitePackages: QuickPackage[];
+  badgeLabel?: string;
 }) {
   const [tab, setTab] = useState<"social" | "websites">("social");
   const items = tab === "social" ? socialPlans : websitePackages;
@@ -29,7 +31,7 @@ export default function HeroPackagesHook({
       <div className="hero-hook__head">
         <span className="hero-hook__badge">
           <span className="hero-hook__dot" aria-hidden="true" />
-          Black Nov &middot; Start in 24h
+          {badgeLabel}
         </span>
         <h2>Pick a package &amp; get started today.</h2>
       </div>

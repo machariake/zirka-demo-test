@@ -6447,6 +6447,17 @@ summary:focus-visible,
 }
 
 /* ---------- CHRISTMAS THEME BANNER & SNOWFALL ---------- */
+:root[data-site-theme="christmas"] .hero-hook__badge,
+:root[data-site-theme="christmas"] .hero-hook__price,
+:root[data-site-theme="christmas"] .hero-hook__link:not(.hero-hook__link--muted) {
+  color: var(--accent-light);
+}
+
+:root[data-site-theme="christmas"] .hero-hook__dot {
+  background: var(--accent-light);
+  box-shadow: 0 0 10px var(--accent-light);
+}
+
 .xmas-bar {
   position: relative;
   z-index: 45;

@@ -164,7 +164,7 @@ export default function ChristmasThemeLayer() {
                 "--xmas-dur": `${f.duration}s`,
                 "--xmas-delay": `${f.delay}s`,
                 "--xmas-drift": `${f.drift}px`,
-                "--xmas-op": f.opacity,
+                "--xmas-op": String(f.opacity),
               } as React.CSSProperties
             }
           />
