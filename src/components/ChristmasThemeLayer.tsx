@@ -1,11 +1,6 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowIcon } from "./Icons";
-
-const BANNER_KEY = "zirka_xmas_banner_dismissed_2026";
-const SNOW_KEY = "zirka_xmas_snow_paused_2026";
 
 type Flake = {
   left: string;
@@ -17,7 +12,7 @@ type Flake = {
   star?: boolean;
 };
 
-// Deterministic flakes so SSR and client markup match with zero hydration drift.
+// Deterministic flakes rendered purely in HTML + CSS (zero client JS, zero flash).
 const FLAKES: Flake[] = [
   { left: "3%", size: 5, duration: 13, delay: -2, drift: 24, opacity: 0.55 },
   { left: "8%", size: 8, duration: 17, delay: -7, drift: -28, opacity: 0.45, star: true },
@@ -42,116 +37,57 @@ const FLAKES: Flake[] = [
 const LIGHT_COLORS = ["#f0c96b", "#e54858", "#38b377", "#fff6dc"];
 
 export default function ChristmasThemeLayer() {
-  const [bannerDismissed, setBannerDismissed] = useState(false);
-  const [snowPaused, setSnowPaused] = useState(false);
-
-  useEffect(() => {
-    queueMicrotask(() => {
-      try {
-        if (sessionStorage.getItem(BANNER_KEY) === "1") setBannerDismissed(true);
-        if (sessionStorage.getItem(SNOW_KEY) === "1") setSnowPaused(true);
-      } catch {
-        // Ignore storage restrictions in private browsing.
-      }
-    });
-  }, []);
-
-  const dismissBanner = () => {
-    setBannerDismissed(true);
-    try {
-      sessionStorage.setItem(BANNER_KEY, "1");
-    } catch {
-      // Ignore storage errors.
-    }
-  };
-
-  const toggleSnow = () => {
-    setSnowPaused((prev) => {
-      const next = !prev;
-      try {
-        sessionStorage.setItem(SNOW_KEY, next ? "1" : "0");
-      } catch {
-        // Ignore storage errors.
-      }
-      return next;
-    });
-  };
-
   return (
     <>
-      {!bannerDismissed && (
-        <div className="xmas-bar" role="region" aria-label="Christmas holiday greeting and offer">
-          <div className="xmas-bar__lights" aria-hidden="true">
-            {Array.from({ length: 24 }).map((_, i) => (
-              <span
-                key={i}
-                className="xmas-bulb"
-                style={{
-                  backgroundColor: LIGHT_COLORS[i % LIGHT_COLORS.length],
-                  animationDelay: `${(i % 4) * 0.75}s`,
-                }}
-              />
-            ))}
+      <div className="xmas-bar" role="region" aria-label="Christmas holiday greeting and offer">
+        <div className="xmas-bar__lights" aria-hidden="true">
+          {Array.from({ length: 24 }).map((_, i) => (
+            <span
+              key={i}
+              className="xmas-bulb"
+              style={{
+                backgroundColor: LIGHT_COLORS[i % LIGHT_COLORS.length],
+                animationDelay: `${(i % 4) * 0.75}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="wrap xmas-bar__inner">
+          <div className="xmas-bar__offer">
+            <span className="xmas-badge">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+              </svg>
+              Merry Christmas
+            </span>
+            <p className="xmas-bar__text">
+              <strong>Season&rsquo;s Greetings from Zirka</strong>
+              <span className="xmas-bar__sep" aria-hidden="true">&mdash;</span>
+              <span>Launch your 2027 growth with Holiday &amp; New Year packages</span>
+            </p>
           </div>
 
-          <div className="wrap xmas-bar__inner">
-            <div className="xmas-bar__offer">
-              <span className="xmas-badge">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
-                </svg>
-                Merry Christmas
-              </span>
-              <p className="xmas-bar__text">
-                <strong>Season&rsquo;s Greetings from Zirka</strong>
-                <span className="xmas-bar__sep" aria-hidden="true">&mdash;</span>
-                <span>Launch your 2027 growth with Holiday &amp; New Year packages</span>
-              </p>
-            </div>
-
-            <div className="xmas-bar__right">
-              <Link className="xmas-bar__cta" href="/#pricing">
-                Explore Offers
-                <ArrowIcon />
-              </Link>
-
-              <button
-                type="button"
-                className="xmas-bar__motion"
-                onClick={toggleSnow}
-              >
-                {snowPaused ? "Resume snow" : "Pause snow"}
-              </button>
-
-              <button
-                type="button"
-                className="xmas-bar__close"
-                onClick={dismissBanner}
-                aria-label="Dismiss Christmas banner"
-                title="Dismiss"
-              >
-                &times;
-              </button>
-            </div>
+          <div className="xmas-bar__right">
+            <Link className="xmas-bar__cta" href="/#pricing">
+              Explore Offers
+              <ArrowIcon />
+            </Link>
           </div>
         </div>
-      )}
+      </div>
 
-      <div
-        className="xmas-snow"
-        data-paused={snowPaused ? "true" : "false"}
-        aria-hidden="true"
-      >
+      <div className="xmas-snow" aria-hidden="true">
         {FLAKES.map((f, i) => (
           <span
             key={i}
@@ -165,21 +101,11 @@ export default function ChristmasThemeLayer() {
                 "--xmas-delay": `${f.delay}s`,
                 "--xmas-drift": `${f.drift}px`,
                 "--xmas-op": String(f.opacity),
-              } as React.CSSProperties
+              } as CSSProperties
             }
           />
         ))}
       </div>
-
-      {bannerDismissed && !snowPaused && (
-        <button
-          type="button"
-          className="xmas-snow-stop"
-          onClick={toggleSnow}
-        >
-          Pause snow
-        </button>
-      )}
     </>
   );
 }

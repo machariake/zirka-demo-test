@@ -6589,47 +6589,7 @@ summary:focus-visible,
   transform: translateY(-1px);
 }
 
-.xmas-bar__motion {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #faf7f0;
-  border: 1px solid rgba(240, 201, 107, 0.38);
-  font-size: 11.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.xmas-bar__motion:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.xmas-bar__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: transparent;
-  color: rgba(250, 247, 240, 0.8);
-  border: 1px solid rgba(250, 247, 240, 0.28);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.xmas-bar__close:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-}
-
-.xmas-bar__cta:focus-visible,
-.xmas-bar__motion:focus-visible,
-.xmas-bar__close:focus-visible,
-.xmas-snow-stop:focus-visible {
+.xmas-bar__cta:focus-visible {
   outline: 2px solid #f0c96b;
   outline-offset: 2px;
 }
@@ -6645,7 +6605,7 @@ summary:focus-visible,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .xmas-snow[data-paused="false"] {
+  .xmas-snow {
     display: block;
   }
 
@@ -6674,30 +6634,6 @@ summary:focus-visible,
   }
   100% {
     transform: translate3d(0, 106vh, 0);
-  }
-}
-
-.xmas-snow-stop {
-  display: none;
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 65;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #0b2a1e;
-  color: #faf7f0;
-  border: 1px solid rgba(240, 201, 107, 0.65);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .xmas-snow-stop {
-    display: inline-flex;
-    align-items: center;
   }
 }
 
@@ -6735,10 +6671,7 @@ summary:focus-visible,
   }
 
   .xmas-badge,
-  .xmas-bar__cta,
-  .xmas-bar__motion,
-  .xmas-bar__close,
-  .xmas-snow-stop {
+  .xmas-bar__cta {
     border: 1px solid ButtonText;
   }
 

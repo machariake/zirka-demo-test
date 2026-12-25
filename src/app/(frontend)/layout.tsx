@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Urbanist } from "next/font/google";
-import BlackNovBanner from "@/components/BlackNovBanner";
 import ChristmasThemeLayer from "@/components/ChristmasThemeLayer";
 import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -98,7 +97,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {siteTheme === "christmas" && <ChristmasThemeLayer />}
-        <BlackNovBanner />
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppFloat />
