@@ -12,7 +12,7 @@ export type SeasonalCampaign = {
   snow: boolean;
 };
 
-const HOLIDAY_TZ = "Africa/Nairobi";
+const HOLIDAY_TZ = "America/New_York"; // Atlanta, Georgia (US Eastern Time)
 
 /**
  * Automatic recurring holiday schedule (Dec 1 – Jan 5 every year).
