@@ -309,7 +309,8 @@ html[data-theme="dark"] .zk-header-btn--site {
   }
   .zk-header-btn,
   .zk-btn-logout {
-    width: 36px;
+    width: 40px;
+    min-height: 40px;
     padding: 0;
     justify-content: center;
   }
@@ -2502,7 +2503,7 @@ html[data-theme="dark"] .zk-lead-notice--error { color: #fca5a5; }
   align-items: flex-start;
   gap: 16px;
   min-width: 0;
-  flex: 1 1 380px;
+  flex: 1 1 260px;
 }
 
 .zk-lead-avatar {
@@ -2702,6 +2703,7 @@ html[data-theme="dark"] .zk-lead-notice--error { color: #fca5a5; }
   font-size: 15px;
   line-height: 1.65;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
@@ -2850,17 +2852,208 @@ html[data-theme="dark"] .zk-step-btn.is-active:not(.is-won):not(.is-closed) .zk-
   white-space: nowrap;
 }
 
+@media (max-width: 768px) {
+  /* Prevent horizontal overflow and iOS Safari input auto-zoom across Admin */
+  .login,
+  .zk-dash {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .field-type input,
+  .field-type textarea,
+  .field-type select,
+  .zk-quick-note input,
+  .zk-reply-box__field input,
+  .zk-reply-box__field textarea,
+  .login .field-type input {
+    font-size: 16px !important;
+  }
+
+  /* Guarantee 2-column Payload row fields stack cleanly on mobile */
+  .render-fields .row-fields {
+    flex-direction: column !important;
+  }
+
+  .render-fields .row-fields > .field-type {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  /* Horizontal swipeable quick filters on Enquiries & Quotes lists */
+  .zk-pipeline-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .zk-pipeline-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .zk-pipeline-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .zk-filter-pill {
+    flex-shrink: 0;
+    min-height: 38px;
+  }
+
+  .zk-pipeline-export {
+    width: 100%;
+  }
+
+  .zk-pipeline-export .zk-export__btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 40px;
+  }
+
+  .zk-export__csv {
+    min-height: 40px;
+    padding-inline: 14px;
+  }
+}
+
 @media (max-width: 680px) {
+  .zk-hero {
+    padding: 18px 16px;
+  }
+
+  .zk-hero__actions {
+    width: 100%;
+  }
+
+  .zk-hero__btn {
+    flex: 1 1 140px;
+    justify-content: center;
+    min-height: 44px;
+  }
+
   .zk-lead-hero,
   .zk-lead-message,
   .zk-lead-panel {
-    padding-inline: 16px;
+    padding-inline: 14px;
   }
+
+  .zk-lead-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+    border-radius: 12px;
+  }
+
   .zk-lead-hero__right {
     align-items: flex-start;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
+
+  .zk-lead-message__body {
+    padding: 12px 14px;
+    font-size: 14.5px;
+  }
+
+  .zk-lead-bar__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .zk-lead-btn {
+    justify-content: center;
+    min-height: 42px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .zk-lead-btn--primary {
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+
   .zk-lead-btn--danger {
     margin-left: 0;
+    grid-column: 1 / -1;
+  }
+
+  /* Swipeable horizontal pipeline stepper on mobile */
+  .zk-stepper {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .zk-stepper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .zk-step-btn {
+    flex-shrink: 0;
+    min-height: 38px;
+  }
+
+  .zk-quick-note {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: none;
+    width: 100%;
+  }
+
+  .zk-quick-note input {
+    min-height: 44px !important;
+  }
+
+  .zk-quick-note .zk-lead-btn {
+    min-height: 42px;
+  }
+
+  .zk-themes__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zk-recent__reply {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login {
+    padding: 20px 14px;
+  }
+
+  .login .template-minimal__wrap {
+    padding: 28px 22px 26px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .zk-tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .zk-reveal {
+    width: 40px;
+    height: 40px;
+  }
+
+  .zk-mini-pill {
+    min-height: 38px;
+    padding-inline: 12px;
   }
 }
 

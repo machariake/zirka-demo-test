@@ -6649,19 +6649,53 @@ summary:focus-visible,
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    padding-block: 10px 9px;
   }
 
   .xmas-bar__offer {
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
   }
 
   .xmas-bar__text {
     white-space: normal;
     font-size: 12.5px;
+    line-height: 1.4;
   }
 
   .xmas-bar__right {
-    justify-content: space-between;
+    display: flex;
+    width: 100%;
+  }
+
+  .xmas-bar__cta {
+    min-height: 38px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+  }
+
+  /* Touch-friendly controls & prevent iOS auto-zoom on form fields */
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea,
+  .audit-form input,
+  .audit-form select,
+  .audit-form textarea,
+  .quote-form input,
+  .quote-form select,
+  .quote-form textarea {
+    font-size: max(1rem, 16px);
+    min-height: 46px;
+  }
+
+  .hero-hook__btn {
+    min-height: 38px;
+    padding-inline: 14px;
+  }
+
+  .hero-direct {
+    min-height: 40px;
   }
 }
 
