@@ -22,7 +22,7 @@ export const Submissions: CollectionConfig = {
           path: "/payload/components/ExportButton",
           clientProps: {
             href: "/api/submissions/export",
-            label: "Export CSV",
+            label: "Export Excel (.xlsx)",
             collection: "submissions",
           },
         },

@@ -2083,12 +2083,38 @@ html[data-theme="dark"] .zk-filter-pill--new:not(.is-active) { color: #f0bc8d; }
 html[data-theme="dark"] .zk-filter-pill--due:not(.is-active) { color: #fca5a5; }
 html[data-theme="dark"] .zk-filter-pill--won:not(.is-active) { color: #86efac; }
 
+.zk-pipeline-export {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .zk-pipeline-export .zk-export__btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   min-height: 34px;
   padding: 0 13px;
+}
+
+.zk-export__csv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--theme-elevation-150);
+  color: var(--theme-elevation-650);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.zk-export__csv:hover {
+  border-color: var(--zk-copper);
+  color: var(--zk-copper);
 }
 
 /* Lead Action Workspace at the top of each Enquiry / Quote document */

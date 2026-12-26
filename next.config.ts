@@ -3,6 +3,7 @@ import { withPayload } from "@payloadcms/next/withPayload";
 
 const nextConfig: NextConfig = {
   compress: true,
+  serverExternalPackages: ["exceljs"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

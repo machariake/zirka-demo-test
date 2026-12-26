@@ -21,7 +21,7 @@ export const Quotes: CollectionConfig = {
           path: "/payload/components/ExportButton",
           clientProps: {
             href: "/api/quotes/export",
-            label: "Export CSV",
+            label: "Export Excel (.xlsx)",
             collection: "quotes",
           },
         },
