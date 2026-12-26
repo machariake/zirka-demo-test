@@ -92,31 +92,59 @@ export const Quotes: CollectionConfig = {
         },
       },
     },
-    { name: "name", type: "text", required: true },
-    { name: "email", type: "email", required: true },
-    { name: "phone", type: "text" },
-    { name: "company", type: "text" },
     {
-      name: "plan",
-      label: "Plan of interest",
-      type: "text",
-      admin: { description: "Filled in when the visitor came from a plan on the Pricing page." },
+      type: "collapsible",
+      label: "Contact & quote fields",
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            { name: "name", type: "text", required: true, admin: { width: "50%" } },
+            { name: "email", type: "email", required: true, admin: { width: "50%" } },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            { name: "phone", type: "text", admin: { width: "50%" } },
+            { name: "company", type: "text", admin: { width: "50%" } },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            {
+              name: "plan",
+              label: "Plan of interest",
+              type: "text",
+              admin: {
+                width: "50%",
+                description: "Filled in when the visitor came from a plan on the Pricing page.",
+              },
+            },
+            {
+              name: "budget",
+              label: "Monthly budget",
+              type: "text",
+              admin: {
+                width: "50%",
+                description: "The range they picked on the form, or a one-off project.",
+              },
+            },
+          ],
+        },
+        {
+          name: "services",
+          type: "relationship",
+          relationTo: "services",
+          hasMany: true,
+          admin: { description: "What they asked us to quote for." },
+        },
+        { name: "timeline", type: "text" },
+        { name: "details", type: "textarea", admin: { rows: 6 } },
+      ],
     },
-    {
-      name: "services",
-      type: "relationship",
-      relationTo: "services",
-      hasMany: true,
-      admin: { description: "What they asked us to quote for." },
-    },
-    {
-      name: "budget",
-      label: "Monthly budget",
-      type: "text",
-      admin: { description: "The range they picked on the form, or a one-off project." },
-    },
-    { name: "timeline", type: "text" },
-    { name: "details", type: "textarea" },
     ...leadFields(LEAD_STAGES.quote),
   ],
 };

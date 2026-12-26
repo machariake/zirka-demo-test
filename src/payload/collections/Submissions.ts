@@ -113,15 +113,40 @@ export const Submissions: CollectionConfig = {
       ],
       admin: { position: "sidebar" },
     },
-    { name: "name", type: "text", required: true },
-    { name: "email", type: "email", required: true },
-    { name: "phone", label: "Phone / WhatsApp", type: "text" },
-    { name: "company", label: "Business name", type: "text" },
-    { name: "website", type: "text" },
-    { name: "goal", label: "Main marketing goal", type: "text" },
-    { name: "budget", type: "text" },
-    // Required on the contact form (checked there), optional on the audit form.
-    { name: "message", type: "textarea" },
+    {
+      type: "collapsible",
+      label: "Contact & enquiry fields",
+      admin: {
+        initCollapsed: false,
+        description: "Edit contact details, budget, website, or message if needed.",
+      },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            { name: "name", type: "text", required: true, admin: { width: "50%" } },
+            { name: "email", type: "email", required: true, admin: { width: "50%" } },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            { name: "phone", label: "Phone / WhatsApp", type: "text", admin: { width: "50%" } },
+            { name: "company", label: "Business name", type: "text", admin: { width: "50%" } },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            { name: "website", type: "text", admin: { width: "50%" } },
+            { name: "goal", label: "Main marketing goal", type: "text", admin: { width: "50%" } },
+          ],
+        },
+        { name: "budget", type: "text", admin: { width: "50%" } },
+        // Required on the contact form (checked there), optional on the audit form.
+        { name: "message", type: "textarea", admin: { rows: 6 } },
+      ],
+    },
     {
       type: "collapsible",
       label: "Campaign & traffic source (UTM)",
@@ -136,13 +161,28 @@ export const Submissions: CollectionConfig = {
           label: "Traffic attribution",
           type: "group",
           fields: [
-            { name: "utmSource", label: "utm_source", type: "text" },
-            { name: "utmMedium", label: "utm_medium", type: "text" },
-            { name: "utmCampaign", label: "utm_campaign", type: "text" },
-            { name: "utmContent", label: "utm_content", type: "text" },
-            { name: "utmTerm", label: "utm_term", type: "text" },
+            {
+              type: "row",
+              fields: [
+                { name: "utmSource", label: "utm_source", type: "text", admin: { width: "50%" } },
+                { name: "utmMedium", label: "utm_medium", type: "text", admin: { width: "50%" } },
+              ],
+            },
+            {
+              type: "row",
+              fields: [
+                { name: "utmCampaign", label: "utm_campaign", type: "text", admin: { width: "50%" } },
+                { name: "utmContent", label: "utm_content", type: "text", admin: { width: "50%" } },
+              ],
+            },
+            {
+              type: "row",
+              fields: [
+                { name: "utmTerm", label: "utm_term", type: "text", admin: { width: "50%" } },
+                { name: "referrer", label: "Referring site", type: "text", admin: { width: "50%" } },
+              ],
+            },
             { name: "landingPage", label: "Landing page", type: "text" },
-            { name: "referrer", label: "Referring site", type: "text" },
           ],
         },
       ],
