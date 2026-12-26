@@ -1602,6 +1602,10 @@ export interface Feature {
   id: number;
   siteTheme?: ('emerald' | 'midnight' | 'onyx' | 'plum' | 'christmas') | null;
   /**
+   * Automatically activates the festive theme for Christmas, Boxing Day (Dec 26), Year-End, and New Year (Jan 1–5), then switches back to your chosen base theme on Jan 6.
+   */
+  autoHolidayTheme?: boolean | null;
+  /**
    * When on, every public page shows the maintenance notice instead. Search engines are told the site is temporarily unavailable, so your rankings are kept.
    */
   maintenanceMode?: boolean | null;
@@ -1883,6 +1887,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
  */
 export interface FeaturesSelect<T extends boolean = true> {
   siteTheme?: T;
+  autoHolidayTheme?: T;
   maintenanceMode?: T;
   maintenanceHeading?: T;
   maintenanceMessage?: T;

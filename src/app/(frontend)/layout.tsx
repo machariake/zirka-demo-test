@@ -11,7 +11,7 @@ import CookieBanner from "@/components/CookieBanner";
 import MetaPixel from "@/components/MetaPixel";
 import { ADS_ENABLED, GOOGLE_ADS_ID, META_DOMAIN_VERIFICATION, META_PIXEL_ID } from "@/lib/ads";
 import { SITE_URL } from "@/lib/site";
-import { getFeatures, getGaMeasurementId, getSiteTheme, getSiteVerification } from "@/lib/cms";
+import { getActiveThemeState, getFeatures, getGaMeasurementId, getSiteVerification } from "@/lib/cms";
 import { themeScript } from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -79,7 +79,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [gaId, siteTheme, features] = await Promise.all([getGaMeasurementId(), getSiteTheme(), getFeatures()]);
+  const [gaId, themeState, features] = await Promise.all([
+    getGaMeasurementId(),
+    getActiveThemeState(),
+    getFeatures(),
+  ]);
+  const { siteTheme, campaign } = themeState;
   return (
     <html
       lang="en"
@@ -96,7 +101,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#content">
           Skip to content
         </a>
-        {siteTheme === "christmas" && <ChristmasThemeLayer />}
+        {campaign && <ChristmasThemeLayer campaign={campaign} />}
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppFloat />

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowIcon } from "./Icons";
+import type { SeasonalCampaign } from "@/lib/seasonal";
 
 type Flake = {
   left: string;
@@ -36,10 +37,65 @@ const FLAKES: Flake[] = [
 
 const LIGHT_COLORS = ["#f0c96b", "#e54858", "#38b377", "#fff6dc"];
 
-export default function ChristmasThemeLayer() {
+function HolidayIcon({ kind }: { kind: SeasonalCampaign["icon"] }) {
+  if (kind === "gift") {
+    return (
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="8" width="18" height="4" rx="1" />
+        <path d="M12 8v13" />
+        <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+        <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+      </svg>
+    );
+  }
+  if (kind === "sparkle") {
+    return (
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+    </svg>
+  );
+}
+
+export default function ChristmasThemeLayer({ campaign }: { campaign: SeasonalCampaign }) {
   return (
     <>
-      <div className="xmas-bar" role="region" aria-label="Christmas holiday greeting and offer">
+      <div className="xmas-bar" role="region" aria-label={`${campaign.badge} holiday greeting and offer`}>
         <div className="xmas-bar__lights" aria-hidden="true">
           {Array.from({ length: 24 }).map((_, i) => (
             <span
@@ -56,56 +112,46 @@ export default function ChristmasThemeLayer() {
         <div className="wrap xmas-bar__inner">
           <div className="xmas-bar__offer">
             <span className="xmas-badge">
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
-              </svg>
-              Merry Christmas
+              <HolidayIcon kind={campaign.icon} />
+              {campaign.badge}
             </span>
             <p className="xmas-bar__text">
-              <strong>Season&rsquo;s Greetings from Zirka</strong>
+              <strong>{campaign.headline}</strong>
               <span className="xmas-bar__sep" aria-hidden="true">&mdash;</span>
-              <span>Launch your 2027 growth with Holiday &amp; New Year packages</span>
+              <span>{campaign.subtext}</span>
             </p>
           </div>
 
           <div className="xmas-bar__right">
             <Link className="xmas-bar__cta" href="/#pricing">
-              Explore Offers
+              {campaign.ctaLabel}
               <ArrowIcon />
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="xmas-snow" aria-hidden="true">
-        {FLAKES.map((f, i) => (
-          <span
-            key={i}
-            className={f.star ? "xmas-flake xmas-flake--star" : "xmas-flake"}
-            style={
-              {
-                left: f.left,
-                width: `${f.size}px`,
-                height: `${f.size}px`,
-                "--xmas-dur": `${f.duration}s`,
-                "--xmas-delay": `${f.delay}s`,
-                "--xmas-drift": `${f.drift}px`,
-                "--xmas-op": String(f.opacity),
-              } as CSSProperties
-            }
-          />
-        ))}
-      </div>
+      {campaign.snow && (
+        <div className="xmas-snow" aria-hidden="true">
+          {FLAKES.map((f, i) => (
+            <span
+              key={i}
+              className={f.star ? "xmas-flake xmas-flake--star" : "xmas-flake"}
+              style={
+                {
+                  left: f.left,
+                  width: `${f.size}px`,
+                  height: `${f.size}px`,
+                  "--xmas-dur": `${f.duration}s`,
+                  "--xmas-delay": `${f.delay}s`,
+                  "--xmas-drift": `${f.drift}px`,
+                  "--xmas-op": String(f.opacity),
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }

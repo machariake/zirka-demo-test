@@ -10,6 +10,7 @@ import {
 } from "@/lib/data";
 import { STARTER_ARTICLES, getStarterArticle, type ArticleSection } from "@/lib/seo-articles";
 import { isSiteTheme, type SiteThemeId } from "@/lib/site-themes";
+import { getForcedChristmasCampaign, getSeasonalCampaign, type SeasonalCampaign } from "@/lib/seasonal";
 import { DEFAULT_EMAIL, DEFAULT_PHONE_DISPLAY, whatsappDigits } from "@/lib/contact";
 
 export const getCms = async () => getPayload({ config });
@@ -790,15 +791,46 @@ const FEATURE_DEFAULTS = {
 
 export type FeatureFlags = typeof FEATURE_DEFAULTS;
 
-/** The site theme chosen in Features → Theme; Emerald when unset or unknown. */
-export const getSiteTheme = cache(async (): Promise<SiteThemeId> => {
+export type ActiveThemeState = {
+  siteTheme: SiteThemeId;
+  campaign: SeasonalCampaign | null;
+};
+
+/**
+ * Resolves the active site theme and any seasonal holiday banner.
+ * - When "Automatic holiday themes" is enabled (default), Dec 1 – Jan 5
+ *   automatically activates the day's holiday theme (Festive Season, Christmas,
+ *   Boxing Day, Year-End, New Year) and reverts to the chosen base theme on Jan 6.
+ * - Selecting "Christmas & Evergreen" manually forces the festive theme year-round.
+ */
+export const getActiveThemeState = cache(async (): Promise<ActiveThemeState> => {
   try {
     const payload = await getCms();
-    const f = (await payload.findGlobal({ slug: "features", depth: 0 })) as { siteTheme?: string | null };
-    return isSiteTheme(f.siteTheme) ? f.siteTheme : "emerald";
+    const f = (await payload.findGlobal({ slug: "features", depth: 0 })) as {
+      siteTheme?: string | null;
+      autoHolidayTheme?: boolean | null;
+    };
+    const baseTheme: SiteThemeId = isSiteTheme(f.siteTheme) ? f.siteTheme : "emerald";
+    const autoHoliday = f.autoHolidayTheme !== false;
+    const seasonal = getSeasonalCampaign();
+
+    if (baseTheme === "christmas") {
+      return { siteTheme: "christmas", campaign: seasonal ?? getForcedChristmasCampaign() };
+    }
+    if (autoHoliday && seasonal) {
+      return { siteTheme: seasonal.theme, campaign: seasonal };
+    }
+    return { siteTheme: baseTheme, campaign: null };
   } catch {
-    return "emerald";
+    const seasonal = getSeasonalCampaign();
+    return seasonal ? { siteTheme: seasonal.theme, campaign: seasonal } : { siteTheme: "emerald", campaign: null };
   }
+});
+
+/** The effective site theme (including automatic seasonal holiday themes). */
+export const getSiteTheme = cache(async (): Promise<SiteThemeId> => {
+  const { siteTheme } = await getActiveThemeState();
+  return siteTheme;
 });
 
 /** When audit findings are promised, from Features → Enquiry alerts; null when not set. */

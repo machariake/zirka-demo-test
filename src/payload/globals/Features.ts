@@ -113,6 +113,12 @@ export const Features: GlobalConfig = {
               options: SITE_THEMES.map((t) => ({ label: t.name, value: t.id })),
               admin: { components: { Field: "/payload/components/ThemePicker" } },
             },
+            toggle(
+              "autoHolidayTheme",
+              "Automatic holiday themes (Dec 1 – Jan 5)",
+              "Automatically activates the festive theme for Christmas, Boxing Day (Dec 26), Year-End, and New Year (Jan 1–5), then switches back to your chosen base theme on Jan 6.",
+              true
+            ),
           ],
         },
         {

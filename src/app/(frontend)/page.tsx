@@ -36,7 +36,7 @@ import {
   getEngagements,
   getProjectPricing,
   getFaqs,
-  getSiteTheme,
+  getActiveThemeState,
 } from "@/lib/cms";
 
 export const metadata: Metadata = pageMeta({
@@ -66,7 +66,7 @@ function Headline({ text, emphasis }: { text: string; emphasis: string }) {
 }
 
 export default async function Home() {
-  const [settings, services, work, steps, features, categories, projects, engagements, projectPrices, faqs, siteTheme] =
+  const [settings, services, work, steps, features, categories, projects, engagements, projectPrices, faqs, themeState] =
     await Promise.all([
       getSettings(),
       getServices(),
@@ -78,7 +78,7 @@ export default async function Home() {
       getEngagements(),
       getProjectPricing(),
       getFaqs(),
-      getSiteTheme(),
+      getActiveThemeState(),
     ]);
 
   const placed = new Set(categories.flatMap((c) => c.services.map((s) => s.slug)));
@@ -215,7 +215,7 @@ export default async function Home() {
               <HeroPackagesHook
                 socialPlans={quickSocial}
                 websitePackages={quickWebsites}
-                badgeLabel={siteTheme === "christmas" ? "Christmas · Start in 24h" : "Quick Start · Launch in 24h"}
+                badgeLabel={themeState.campaign ? themeState.campaign.heroBadge : "Quick Start · Launch in 24h"}
               />
             )}
           </div>
