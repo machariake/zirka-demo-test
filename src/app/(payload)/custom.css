@@ -10,27 +10,44 @@
   --zk-serif: var(--zk-sans);
   /* Payload's own type variables, so its fields and tables match. */
   --font-body: var(--zk-sans);
+  --zk-emerald: #0a2c1f;
+  --zk-emerald-deep: #061b13;
   --zk-copper: #b87333;
-  --zk-copper-light: #dfa473;
-  --zk-paper: #f6f3ea;
+  --zk-copper-light: #e2ab76;
+  --zk-gold: #f0c96b;
+  --zk-paper: #f6f3ec;
   --zk-ink: #0e2a20;
   --zk-line: rgba(14, 42, 32, 0.12);
 
   --theme-success-500: var(--zk-copper);
   --theme-success-600: #9c5c33;
+  accent-color: #b87333;
 }
 
 html[data-theme="light"] {
-  --theme-bg: #ffffff;
+  --theme-bg: #f6f3ec;
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #f9f6f0;
+  --theme-elevation-100: #ede8dd;
+  --theme-elevation-150: #dfd8ca;
+  --theme-input-bg: #ffffff;
 }
 
 html[data-theme="dark"] {
-  --zk-ink: #f0ede4;
-  --zk-line: rgba(240, 237, 228, 0.14);
+  --zk-ink: #f3efe6;
+  --zk-line: rgba(243, 239, 230, 0.14);
+  --theme-bg: #08130f;
+  --theme-elevation-0: #0e1e18;
+  --theme-elevation-50: #132720;
+  --theme-elevation-100: #1b342b;
+  --theme-elevation-150: #264539;
+  --theme-input-bg: #0b1813;
+  accent-color: #e2ab76;
 }
 
 body {
   font-family: var(--zk-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -40,76 +57,103 @@ h3,
 .collection-list__header h1 {
   font-family: var(--zk-sans);
   font-weight: 650;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 /* ---------- Actions ---------- */
-.btn--style-primary,
-.btn--style-primary .btn__content {
-  background-color: var(--zk-copper);
-  border-color: var(--zk-copper);
-  color: #1c1305;
+.btn--style-primary {
+  background: linear-gradient(135deg, #d79659 0%, #b87333 100%);
+  border-color: #b87333;
+  color: #180f05;
+  font-weight: 650;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px -10px rgba(184, 115, 51, 0.65);
 }
 
-.btn--style-primary:hover {
-  background-color: var(--zk-copper-light);
-  border-color: var(--zk-copper-light);
+.btn--style-primary .btn__content {
+  background: transparent;
+  border-color: transparent;
+  color: #180f05;
+}
+
+.btn--style-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e5ab73 0%, #c67f3d 100%);
+  border-color: #d79659;
+  box-shadow: 0 12px 26px -10px rgba(184, 115, 51, 0.8);
+  transform: translateY(-1px);
+}
+
+.btn--style-secondary {
+  border-radius: 10px;
+  border-color: var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
+}
+
+.btn--style-secondary:hover:not(:disabled) {
+  border-color: var(--zk-copper);
+  color: var(--zk-copper);
+  background: rgba(184, 115, 51, 0.07);
 }
 
 .btn {
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  border-radius: 10px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .btn:active {
   transform: translateY(1px);
 }
 
-/* ---------- Sidebar Navigation ---------- */
-/* White like the rest of the admin (dark mode uses Payload's neutral dark),
-   separated from the page by a hairline, with copper for the current page. */
+/* ---------- Signature Deep Emerald Sidebar Navigation ---------- */
 .nav {
-  background: var(--theme-bg);
-  border-right: 1px solid var(--theme-elevation-100);
+  background: linear-gradient(180deg, #061b13 0%, #0b2a1e 55%, #071d14 100%);
+  border-right: 1px solid rgba(226, 171, 118, 0.22);
+  color: #f3efe6;
 }
 
 .nav__wrap {
-  padding-top: 8px;
+  padding-top: 10px;
+}
+
+.nav__header {
+  border-bottom: 1px solid rgba(226, 171, 118, 0.14);
 }
 
 .nav__link,
 .nav__link-label,
 .nav-group__toggle,
 .nav__log-out {
-  color: var(--theme-elevation-800);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  color: rgba(246, 243, 234, 0.84);
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
 .nav__link {
   display: flex;
   align-items: center;
-  margin: 1px 0;
-  padding: 7px 12px;
-  border-radius: 8px;
-  font-size: 13.5px;
+  margin: 2px 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14.5px;
   text-decoration: none;
 }
 
 a.nav__link:hover {
-  background: var(--theme-elevation-50);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 a.nav__link:hover .nav__link-label {
-  color: var(--theme-text);
+  color: #ffffff;
 }
 
-/* Payload renders the page you are on as a <div class="nav__link">, not a link. */
+/* Payload renders the active page as <div class="nav__link">. */
 div.nav__link {
   position: relative;
-  background: rgba(184, 115, 51, 0.1);
+  background: linear-gradient(90deg, rgba(226, 171, 118, 0.2) 0%, rgba(226, 171, 118, 0.08) 100%);
+  box-shadow: inset 0 0 0 1px rgba(226, 171, 118, 0.24);
 }
 
 div.nav__link .nav__link-label {
-  color: var(--theme-text);
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -120,32 +164,35 @@ div.nav__link .nav__link-label {
   bottom: 7px;
   width: 3px;
   border-radius: 0 3px 3px 0;
-  background: var(--zk-copper);
+  background: #e2ab76;
+  box-shadow: 0 0 10px rgba(226, 171, 118, 0.75);
 }
 
 .nav-group {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .nav-group__toggle {
-  padding-block: 10px 6px;
+  padding-block: 11px 6px;
+}
+
+.nav-group__toggle svg,
+.nav-group__indicator svg {
+  color: rgba(226, 171, 118, 0.75);
+  stroke: rgba(226, 171, 118, 0.75);
 }
 
 .nav-group__label {
-  color: #9c5c33;
+  color: #e2ab76;
   font-family: var(--zk-sans);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
-html[data-theme="dark"] .nav-group__label {
-  color: var(--zk-copper-light);
-}
-
 .nav__controls {
-  border-top: 1px solid var(--theme-elevation-100);
+  border-top: 1px solid rgba(226, 171, 118, 0.16);
   padding-top: 14px;
 }
 
@@ -153,14 +200,15 @@ html[data-theme="dark"] .nav-group__label {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: rgba(246, 243, 234, 0.8);
 }
 
 .nav__log-out:hover {
-  color: #c0392b;
-  background: rgba(192, 57, 43, 0.08);
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.16);
 }
 
 .nav__log-out svg,
@@ -168,17 +216,42 @@ html[data-theme="dark"] .nav-group__label {
   stroke: currentColor;
 }
 
+.nav .hamburger,
+.nav .nav-toggler {
+  color: #f3efe6;
+}
+
+.nav .hamburger svg,
+.nav .hamburger path,
+.nav .hamburger line {
+  stroke: #f3efe6;
+  color: #f3efe6;
+}
+
 .hamburger {
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .zirka-admin-icon {
-  width: 30px;
+  width: 32px;
   height: auto;
   display: block;
+  filter: drop-shadow(0 2px 8px rgba(226, 171, 118, 0.35));
 }
 
-/* ---------- Top bar: View website, Log out ---------- */
+/* ---------- Glass Top App Header ---------- */
+.app-header {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
+
+.app-header__account {
+  box-shadow: 0 0 0 2px rgba(184, 115, 51, 0.45);
+  border-radius: 999px;
+}
+
+/* ---------- Top bar: Settings, View website, Log out ---------- */
 .zk-header-actions {
   display: flex;
   align-items: center;
@@ -192,25 +265,31 @@ html[data-theme="dark"] .nav-group__label {
   gap: 7px;
   min-height: 36px;
   padding: 0 14px;
-  border-radius: 8px;
+  border-radius: 999px;
   border: 1px solid var(--theme-elevation-150);
-  background: transparent;
+  background: var(--theme-elevation-0);
   color: var(--theme-elevation-800);
-  font: 500 14px var(--zk-sans);
+  font: 550 13.5px var(--zk-sans);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .zk-header-btn:hover,
 .zk-btn-logout:hover {
   border-color: var(--zk-copper);
   color: var(--zk-copper);
+  transform: translateY(-1px);
 }
 
 .zk-header-btn--site {
-  border-color: rgba(184, 115, 51, 0.35);
-  color: var(--zk-copper);
+  border-color: rgba(184, 115, 51, 0.45);
+  background: rgba(184, 115, 51, 0.08);
+  color: #9c5c33;
+}
+
+html[data-theme="dark"] .zk-header-btn--site {
+  color: #e2ab76;
 }
 
 .zk-btn-logout:disabled {
@@ -236,63 +315,167 @@ html[data-theme="dark"] .nav-group__label {
   }
 }
 
-/* ---------- Login Page ---------- */
+/* ---------- Luxury Atmospheric Login Page ---------- */
 .login {
   background:
-    radial-gradient(900px 500px at 50% -10%, rgba(184, 115, 51, 0.07), transparent),
-    #ffffff;
+    radial-gradient(960px 560px at 14% -8%, rgba(226, 171, 118, 0.18), transparent 62%),
+    radial-gradient(760px 520px at 88% 108%, rgba(31, 107, 78, 0.28), transparent 60%),
+    radial-gradient(rgba(226, 171, 118, 0.12) 1px, transparent 1px),
+    linear-gradient(155deg, #04130d 0%, #09241a 52%, #051610 100%);
+  background-size: auto, auto, 30px 30px, auto;
   min-height: 100vh;
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
 }
 
 .login::before {
   content: "";
   position: absolute;
-  top: 20%;
-  left: -10%;
-  width: 500px;
-  height: 500px;
+  top: 12%;
+  left: -8%;
+  width: 520px;
+  height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(184, 115, 51, 0.08), transparent 70%);
-  animation: login-glow 8s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(226, 171, 118, 0.14), transparent 68%);
+  animation: login-glow 10s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
 .login::after {
   content: "";
   position: absolute;
-  bottom: 10%;
-  right: -5%;
-  width: 400px;
-  height: 400px;
+  bottom: 4%;
+  right: -6%;
+  width: 460px;
+  height: 460px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(184, 115, 51, 0.06), transparent 70%);
-  animation: login-glow 8s ease-in-out 4s infinite alternate;
+  background: radial-gradient(circle, rgba(31, 107, 78, 0.22), transparent 68%);
+  animation: login-glow 10s ease-in-out 4s infinite alternate;
   pointer-events: none;
 }
 
 @keyframes login-glow {
   from { transform: scale(1) translate(0, 0); }
-  to { transform: scale(1.2) translate(20px, -10px); }
+  to { transform: scale(1.16) translate(18px, -12px); }
+}
+
+/* Unified frosted-glass executive auth card (holds Logo + Form together) */
+.login .template-minimal__wrap {
+  width: 100%;
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 40px 38px 36px;
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(10, 34, 25, 0.88) 0%, rgba(6, 22, 16, 0.94) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(226, 171, 118, 0.34);
+  box-shadow:
+    0 34px 80px -24px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 1px 0 rgba(240, 201, 107, 0.28) inset;
+  position: relative;
+  z-index: 1;
+  color: #f6f3ea;
+  animation: login-card-in 0.55s ease-out both;
 }
 
 .login__form,
 .login__wrap {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 38px 36px 34px;
-  box-shadow: 0 24px 60px -30px rgba(14, 42, 32, 0.25);
-  border: 1px solid var(--theme-elevation-100);
-  position: relative;
-  z-index: 1;
-  animation: login-card-in 0.6s ease-out both;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-top: 26px;
+}
+
+.login__brand {
+  margin-bottom: 0;
+}
+
+.login .field-label,
+.login label {
+  color: rgba(246, 243, 234, 0.92) !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.login .field-type input {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(226, 171, 118, 0.28) !important;
+  color: #ffffff !important;
+  border-radius: 11px;
+  min-height: 48px;
+  padding-inline: 14px;
+  font-size: 15px;
+}
+
+.login .field-type input::placeholder {
+  color: rgba(246, 243, 234, 0.42);
+}
+
+.login .field-type input:hover {
+  border-color: rgba(226, 171, 118, 0.5) !important;
+}
+
+.login .field-type input:focus {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: #e2ab76 !important;
+  box-shadow: 0 0 0 3px rgba(226, 171, 118, 0.22) !important;
+}
+
+.login .zk-reveal {
+  color: rgba(246, 243, 234, 0.72);
+}
+
+.login .zk-reveal:hover {
+  color: #f0c96b;
+  background: rgba(226, 171, 118, 0.14);
+}
+
+.login a {
+  color: #e2ab76 !important;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.login a:hover {
+  color: #f6d594 !important;
+  text-decoration: underline;
+}
+
+.login .form-submit {
+  margin-top: 22px;
+}
+
+.login .form-submit .btn--style-primary {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e8b580 0%, #c47d3b 55%, #a96528 100%);
+  border: 1px solid rgba(246, 213, 148, 0.48);
+  color: #180f05 !important;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 14px 32px -12px rgba(226, 171, 118, 0.55);
+}
+
+.login .form-submit .btn--style-primary:hover {
+  background: linear-gradient(135deg, #f2c391 0%, #d28a45 55%, #b87333 100%);
+  box-shadow: 0 18px 38px -10px rgba(226, 171, 118, 0.72);
+  transform: translateY(-1px);
 }
 
 @keyframes login-card-in {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.98);
+    transform: translateY(18px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -300,25 +483,33 @@ html[data-theme="dark"] .nav-group__label {
   }
 }
 
-html[data-theme="dark"] .login__form,
-html[data-theme="dark"] .login__wrap {
-  background: var(--theme-elevation-50);
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
-}
-
 .zirka-admin-logo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
-  animation: login-logo-in 0.5s ease-out 0.2s both;
+  animation: login-logo-in 0.5s ease-out 0.12s both;
+}
+
+.zirka-admin-logo__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(226, 171, 118, 0.14);
+  border: 1px solid rgba(226, 171, 118, 0.34);
+  color: #f0c96b;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 @keyframes login-logo-in {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.95);
   }
   to {
     opacity: 1;
@@ -328,16 +519,24 @@ html[data-theme="dark"] .login__wrap {
 
 .zirka-admin-logo img {
   width: auto;
-  height: 104px;
+  height: 92px;
   max-width: 100%;
+  filter: drop-shadow(0 10px 26px rgba(226, 171, 118, 0.22));
 }
 
-.zirka-admin-logo span {
+.zirka-admin-logo__tag {
   font-family: var(--zk-serif);
   font-style: italic;
   font-size: 13.5px;
-  letter-spacing: 0.02em;
-  color: #9c5c33;
+  letter-spacing: 0.03em;
+  color: rgba(240, 201, 107, 0.88);
+}
+
+@media (max-width: 520px) {
+  .login .template-minimal__wrap {
+    padding: 30px 22px 28px;
+    border-radius: 20px;
+  }
 }
 
 /* ---------- Inputs ---------- */
@@ -2155,6 +2354,86 @@ html[data-theme="dark"] .zk-lead-btn--wa {
 .zk-lead-notice--info {
   background: var(--theme-elevation-100);
   color: var(--theme-elevation-800);
+}
+
+/* Elevated Payload tables, search bar, tabs, collapsibles & edit surfaces */
+.table-wrap {
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 16px;
+  background: var(--theme-elevation-0);
+  box-shadow: 0 12px 32px -24px rgba(10, 44, 31, 0.22);
+  overflow-x: auto;
+}
+
+.table thead th {
+  background: var(--theme-elevation-50);
+  border-bottom: 1px solid var(--theme-elevation-150);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-650);
+}
+
+.table tbody tr {
+  transition: background-color 0.14s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(184, 115, 51, 0.05);
+}
+
+.search-filter__input {
+  border-radius: 12px !important;
+  border-color: var(--theme-elevation-150) !important;
+  background: var(--theme-elevation-0) !important;
+}
+
+.doc-controls {
+  background: color-mix(in oklab, var(--theme-bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
+
+.tabs-field__tab-button {
+  border-radius: 9px 9px 0 0;
+  padding: 10px 16px;
+  font-weight: 600;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.tabs-field__tab-button--active {
+  color: var(--zk-copper) !important;
+  background: rgba(184, 115, 51, 0.08);
+  box-shadow: inset 0 -2px 0 var(--zk-copper);
+}
+
+.collapsible {
+  border-radius: 14px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
+  overflow: hidden;
+}
+
+.zk-tile {
+  box-shadow: 0 10px 26px -22px rgba(10, 44, 31, 0.28);
+}
+
+.zk-card,
+.zk-todo,
+.zk-recent,
+.zk-pipeline-bar,
+.zk-content-card {
+  box-shadow: 0 10px 28px -24px rgba(10, 44, 31, 0.25);
+}
+
+.zk-hero {
+  background:
+    radial-gradient(640px 260px at 95% -15%, rgba(226, 171, 118, 0.26), transparent 65%),
+    radial-gradient(rgba(226, 171, 118, 0.1) 1px, transparent 1px),
+    linear-gradient(135deg, #061b13 0%, #0d3526 56%, #09251b 100%);
+  background-size: auto, 24px 24px, auto;
 }
 
 html[data-theme="dark"] .zk-lead-notice--ok { color: #86efac; }
