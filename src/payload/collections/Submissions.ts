@@ -5,26 +5,31 @@ import { escapeHtml, mailSetup } from "../mailer";
 import { sendAutoReply } from "../auto-reply";
 import { LEAD_STAGES, leadFields } from "../fields/lead";
 import { submissionsExport } from "../export";
+import { leadReplyEndpoint } from "../reply";
 
 export const Submissions: CollectionConfig = {
   slug: "submissions",
   labels: { singular: "Enquiry", plural: "Enquiries" },
   admin: {
     useAsTitle: "name",
-    defaultColumns: ["name", "kind", "company", "status", "followUp", "createdAt"],
+    defaultColumns: ["name", "kind", "company", "budget", "status", "followUp", "createdAt"],
     group: "Leads",
     description:
-      "Everything sent through the website's contact and free-audit forms, in one list. Filter by Type to see audit requests alone.",
+      "Every contact enquiry and free marketing audit request in one place. Use the quick filters above to focus on New leads, Free Audits, or Follow-ups due.",
     components: {
       beforeListTable: [
         {
           path: "/payload/components/ExportButton",
-          clientProps: { href: "/api/submissions/export", label: "Download all enquiries (spreadsheet)" },
+          clientProps: {
+            href: "/api/submissions/export",
+            label: "Export CSV",
+            collection: "submissions",
+          },
         },
       ],
     },
   },
-  endpoints: [submissionsExport],
+  endpoints: [submissionsExport, leadReplyEndpoint("submissions")],
   access: {
     // Closed to the public REST API: the contact form writes through a server
     // action using Payload's local API, which is not bound by this rule.
@@ -89,6 +94,15 @@ export const Submissions: CollectionConfig = {
   },
   fields: [
     {
+      name: "leadActions",
+      type: "ui",
+      admin: {
+        components: {
+          Field: "/payload/components/LeadActionBar",
+        },
+      },
+    },
+    {
       name: "kind",
       label: "Type",
       type: "select",
@@ -109,20 +123,28 @@ export const Submissions: CollectionConfig = {
     // Required on the contact form (checked there), optional on the audit form.
     { name: "message", type: "textarea" },
     {
-      name: "attribution",
-      type: "group",
+      type: "collapsible",
+      label: "Campaign & traffic source (UTM)",
       admin: {
+        initCollapsed: true,
         description:
-          "Where this lead came from, captured from the link they arrived on. Only campaign tags and the referring site — never anything personal.",
+          "Captured automatically from the link the lead arrived on (UTM tags, landing page, and referring domain).",
       },
       fields: [
-        { name: "utmSource", label: "utm_source", type: "text" },
-        { name: "utmMedium", label: "utm_medium", type: "text" },
-        { name: "utmCampaign", label: "utm_campaign", type: "text" },
-        { name: "utmContent", label: "utm_content", type: "text" },
-        { name: "utmTerm", label: "utm_term", type: "text" },
-        { name: "landingPage", label: "Landing page", type: "text" },
-        { name: "referrer", label: "Referring site", type: "text" },
+        {
+          name: "attribution",
+          label: "Traffic attribution",
+          type: "group",
+          fields: [
+            { name: "utmSource", label: "utm_source", type: "text" },
+            { name: "utmMedium", label: "utm_medium", type: "text" },
+            { name: "utmCampaign", label: "utm_campaign", type: "text" },
+            { name: "utmContent", label: "utm_content", type: "text" },
+            { name: "utmTerm", label: "utm_term", type: "text" },
+            { name: "landingPage", label: "Landing page", type: "text" },
+            { name: "referrer", label: "Referring site", type: "text" },
+          ],
+        },
       ],
     },
     ...leadFields(LEAD_STAGES.enquiry),

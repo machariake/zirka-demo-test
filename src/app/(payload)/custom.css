@@ -1780,7 +1780,382 @@ a.zk-bars__label:hover {
   .zk-pill,
   .zk-hero__btn,
   .zk-content-card,
-  .zk-recent {
+  .zk-recent,
+  .zk-pipeline-bar,
+  .zk-filter-pill,
+  .zk-lead-bar,
+  .zk-lead-btn,
+  .zk-mini-pill,
+  .zk-reply-box {
     border: 1px solid CanvasText;
   }
 }
+
+/* ==========================================================================
+   ENQUIRIES & QUOTES PIPELINE TOOLBAR + LEAD ACTION WORKSPACE
+   ========================================================================== */
+
+.zk-pipeline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 14px;
+  background: var(--theme-elevation-0);
+}
+
+.zk-pipeline-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zk-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-50);
+  color: var(--theme-elevation-800);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.zk-filter-pill:hover {
+  border-color: var(--zk-copper);
+  color: var(--zk-copper);
+}
+
+.zk-filter-pill.is-active {
+  background: #0a2c1f;
+  border-color: #0a2c1f;
+  color: #f6f3ea;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .zk-filter-pill.is-active {
+  background: var(--zk-copper);
+  border-color: var(--zk-copper);
+  color: #1c1305;
+}
+
+.zk-filter-pill__num {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.16);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.zk-filter-pill.is-active .zk-filter-pill__num {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.zk-filter-pill--new:not(.is-active) {
+  border-color: rgba(184, 115, 51, 0.45);
+  background: rgba(184, 115, 51, 0.1);
+  color: #9c5c33;
+}
+
+.zk-filter-pill--due:not(.is-active) {
+  border-color: rgba(192, 57, 43, 0.45);
+  background: rgba(192, 57, 43, 0.1);
+  color: #b03a2e;
+}
+
+.zk-filter-pill--won:not(.is-active) {
+  border-color: rgba(34, 140, 94, 0.4);
+  background: rgba(34, 140, 94, 0.09);
+  color: #166534;
+}
+
+html[data-theme="dark"] .zk-filter-pill--new:not(.is-active) { color: #f0bc8d; }
+html[data-theme="dark"] .zk-filter-pill--due:not(.is-active) { color: #fca5a5; }
+html[data-theme="dark"] .zk-filter-pill--won:not(.is-active) { color: #86efac; }
+
+.zk-pipeline-export .zk-export__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 13px;
+}
+
+/* Lead Action Workspace at the top of each Enquiry / Quote document */
+.zk-lead-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(184, 115, 51, 0.34);
+  background:
+    linear-gradient(180deg, rgba(184, 115, 51, 0.06) 0%, transparent 100%),
+    var(--theme-elevation-0);
+}
+
+.zk-lead-bar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.zk-lead-bar__who {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zk-lead-bar__name {
+  font-size: 16.5px;
+  font-weight: 650;
+  color: var(--theme-elevation-900);
+}
+
+.zk-lead-bar__company {
+  font-size: 14.5px;
+  color: var(--theme-elevation-650);
+}
+
+.zk-lead-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-50);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--theme-elevation-750);
+}
+
+.zk-lead-bar__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zk-lead-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid var(--theme-elevation-200);
+  background: var(--theme-elevation-0);
+  color: var(--theme-elevation-850);
+  font: 600 13.5px var(--zk-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.zk-lead-btn:hover:not(:disabled) {
+  border-color: var(--zk-copper);
+  color: var(--zk-copper);
+}
+
+.zk-lead-btn--primary {
+  background: #0a2c1f;
+  border-color: #0a2c1f;
+  color: #f6f3ea !important;
+}
+
+.zk-lead-btn--primary:hover:not(:disabled) {
+  background: #144934;
+  border-color: #144934;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .zk-lead-btn--primary {
+  background: var(--zk-copper);
+  border-color: var(--zk-copper);
+  color: #1c1305 !important;
+}
+
+html[data-theme="dark"] .zk-lead-btn--primary:hover:not(:disabled) {
+  background: var(--zk-copper-light);
+  border-color: var(--zk-copper-light);
+}
+
+.zk-lead-btn--wa {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: rgba(22, 163, 74, 0.09);
+  color: #15803d;
+}
+
+.zk-lead-btn--wa:hover {
+  background: rgba(22, 163, 74, 0.18);
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+html[data-theme="dark"] .zk-lead-btn--wa {
+  color: #86efac;
+}
+
+.zk-lead-btn--quiet {
+  background: transparent;
+  color: var(--theme-elevation-650);
+}
+
+.zk-lead-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.zk-lead-bar__workflow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--theme-elevation-100);
+}
+
+.zk-lead-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zk-lead-group__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--theme-elevation-550);
+  margin-right: 4px;
+}
+
+.zk-mini-pill {
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-50);
+  color: var(--theme-elevation-800);
+  font: 500 12.5px var(--zk-sans);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.zk-mini-pill:hover:not(:disabled) {
+  border-color: var(--zk-copper);
+  color: var(--zk-copper);
+}
+
+.zk-mini-pill.is-active {
+  background: var(--zk-copper);
+  border-color: var(--zk-copper);
+  color: #1c1305;
+  font-weight: 700;
+  cursor: default;
+}
+
+.zk-mini-pill:disabled:not(.is-active) {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* Inline direct email reply box */
+.zk-reply-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-50);
+}
+
+.zk-reply-box__templates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zk-reply-box__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zk-reply-box__field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-elevation-800);
+}
+
+.zk-reply-box__field input,
+.zk-reply-box__field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--theme-elevation-200);
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.zk-reply-box__field input:focus-visible,
+.zk-reply-box__field textarea:focus-visible {
+  outline: 2px solid var(--zk-copper);
+  outline-offset: 1px;
+}
+
+.zk-reply-box__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.zk-reply-box__hint {
+  font-size: 12.5px;
+  color: var(--theme-elevation-600);
+}
+
+.zk-lead-notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.zk-lead-notice--ok {
+  background: rgba(34, 140, 94, 0.12);
+  color: #166534;
+}
+
+.zk-lead-notice--error {
+  background: rgba(192, 57, 43, 0.12);
+  color: #b03a2e;
+}
+
+.zk-lead-notice--info {
+  background: var(--theme-elevation-100);
+  color: var(--theme-elevation-800);
+}
+
+html[data-theme="dark"] .zk-lead-notice--ok { color: #86efac; }
+html[data-theme="dark"] .zk-lead-notice--error { color: #fca5a5; }

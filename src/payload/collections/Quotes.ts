@@ -5,25 +5,30 @@ import { escapeHtml, mailSetup } from "../mailer";
 import { sendAutoReply } from "../auto-reply";
 import { LEAD_STAGES, leadFields } from "../fields/lead";
 import { quotesExport } from "../export";
+import { leadReplyEndpoint } from "../reply";
 
 export const Quotes: CollectionConfig = {
   slug: "quotes",
   labels: { singular: "Quote Request", plural: "Quote Requests" },
   admin: {
     useAsTitle: "name",
-    defaultColumns: ["name", "company", "budget", "status", "followUp", "createdAt"],
+    defaultColumns: ["name", "company", "plan", "budget", "status", "followUp", "createdAt"],
     group: "Leads",
-    description: "Quote requests from the website, including the services each person asked about.",
+    description: "Quote requests from the website, including the services and package each person asked about.",
     components: {
       beforeListTable: [
         {
           path: "/payload/components/ExportButton",
-          clientProps: { href: "/api/quotes/export", label: "Download all quote requests (spreadsheet)" },
+          clientProps: {
+            href: "/api/quotes/export",
+            label: "Export CSV",
+            collection: "quotes",
+          },
         },
       ],
     },
   },
-  endpoints: [quotesExport],
+  endpoints: [quotesExport, leadReplyEndpoint("quotes")],
   access: {
     // Written by the quote form's server action through Payload's local API.
     create: () => false,
@@ -78,6 +83,15 @@ export const Quotes: CollectionConfig = {
     ],
   },
   fields: [
+    {
+      name: "leadActions",
+      type: "ui",
+      admin: {
+        components: {
+          Field: "/payload/components/LeadActionBar",
+        },
+      },
+    },
     { name: "name", type: "text", required: true },
     { name: "email", type: "email", required: true },
     { name: "phone", type: "text" },
