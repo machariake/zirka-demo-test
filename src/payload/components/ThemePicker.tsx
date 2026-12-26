@@ -5,8 +5,8 @@ import type { SelectFieldClientComponent } from "payload";
 import { SITE_THEMES } from "../../lib/site-themes";
 
 /**
- * Features → Theme: the four site themes as clickable cards, each a small
- * preview of the hero, a card and the main button in that theme's colours.
+ * Features → Theme: visual cards for every site theme, each previewing
+ * the hero, content cards, and main button in that theme's palette.
  */
 const ThemePicker: SelectFieldClientComponent = ({ path }) => {
   const { value, setValue } = useField<string>({ path });
@@ -15,8 +15,10 @@ const ThemePicker: SelectFieldClientComponent = ({ path }) => {
   return (
     <div className="zk-themes">
       <p className="zk-themes__intro">
-        Pick the colours for your whole website. Press <strong>Save</strong> and the site changes
-        straight away. Visitors who use dark mode get the dark version of the same theme.
+        Pick the base colours for your website. Press <strong>Save</strong> and the site updates
+        straight away. When <strong>Automatic holiday themes</strong> below is checked, festive
+        themes activate automatically from Dec 1 to Jan 5 (US Eastern Time) and revert to your
+        selected base theme on Jan 6.
       </p>
       <div className="zk-themes__grid" role="radiogroup" aria-label="Website theme">
         {SITE_THEMES.map((t) => {

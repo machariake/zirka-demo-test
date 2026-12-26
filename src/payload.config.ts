@@ -29,6 +29,7 @@ import { Bookings } from "./payload/collections/Bookings";
 import { Quotes } from "./payload/collections/Quotes";
 import { emailAdapter } from "./payload/email";
 import { dailyCron } from "./payload/cron";
+import { revalidateSiteEndpoint } from "./payload/revalidate";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -78,8 +79,8 @@ export default buildConfig({
     PageViews,
   ],
   globals: [SiteSettings, Features, BookingSettings],
-  // Vercel Cron calls this every morning (vercel.json).
-  endpoints: [dailyCron],
+  // Daily scheduled digest + instant admin cache refresh endpoint.
+  endpoints: [dailyCron, revalidateSiteEndpoint],
   email: emailAdapter,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",

@@ -1,8 +1,8 @@
 type Day = { date: string; label: string; views: number };
 
 const W = 720;
-const H = 200;
-const PAD = { top: 16, right: 12, bottom: 26, left: 38 };
+const H = 216;
+const PAD = { top: 18, right: 16, bottom: 28, left: 42 };
 
 /** Nice round ceiling so the axis labels name values the chart actually reaches. */
 const niceMax = (v: number) => {
@@ -34,26 +34,39 @@ export default function TrafficChart({ days }: { days: Day[] }) {
   const x = (i: number) => PAD.left + (plotW * i) / Math.max(1, days.length - 1);
   const y = (v: number) => PAD.top + plotH - (plotH * v) / max;
 
-  const line = days.map((d, i) => `${i === 0 ? "M" : "L"}${x(i)},${y(d.views)}`).join(" ");
-  const area = `${line} L${x(days.length - 1)},${PAD.top + plotH} L${PAD.left},${PAD.top + plotH} Z`;
+  const line = days.map((d, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(d.views).toFixed(1)}`).join(" ");
+  const area = `${line} L${x(days.length - 1).toFixed(1)},${PAD.top + plotH} L${PAD.left},${PAD.top + plotH} Z`;
 
   const ticks = [0, max / 2, max];
-  // Label only the ends and the peak, never every point.
   const peak = days.reduce((b, d, i) => (d.views > days[b].views ? i : b), 0);
-  const labelled = new Set([0, days.length - 1, peak]);
-  // The peak's date is only printed when it is far enough from both ends not
-  // to overlap their dates; its dot always shows.
   const last = days.length - 1;
+  const labelled = new Set([0, last, peak]);
   const showDate = (i: number) => i === 0 || i === last || (i >= 5 && i <= last - 5);
   const anchor = (i: number) => (i === 0 ? "start" : i === last ? "end" : "middle");
+
+  const todayViews = days[last]?.views ?? 0;
+  const avgPerDay = Math.round(total / Math.max(1, days.length));
+  const recent7 = days.slice(-7).reduce((s, d) => s + d.views, 0);
+  const prev7 = days.slice(-14, -7).reduce((s, d) => s + d.views, 0);
+  const deltaPct = prev7 > 0 ? Math.round(((recent7 - prev7) / prev7) * 100) : null;
 
   return (
     <div className="zk-card">
       <div className="zk-card__head">
-        <h3>Page views</h3>
-        <span className="zk-card__note">
-          {total.toLocaleString()} in the last 30 days
-        </span>
+        <div>
+          <h3>Page views</h3>
+          <span className="zk-card__note">
+            {total.toLocaleString()} total · ~{avgPerDay.toLocaleString()}/day · {todayViews.toLocaleString()} today
+          </span>
+        </div>
+        {deltaPct !== null && (
+          <span
+            className={`zk-trend${deltaPct > 0 ? " zk-trend--up" : deltaPct < 0 ? " zk-trend--down" : ""}`}
+            title={`Last 7 days (${recent7}) vs prior 7 days (${prev7})`}
+          >
+            {deltaPct > 0 ? `+${deltaPct}%` : `${deltaPct}%`} vs prior 7d
+          </span>
+        )}
       </div>
 
       <svg
@@ -61,8 +74,14 @@ export default function TrafficChart({ days }: { days: Day[] }) {
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={`Page views per day over the last 30 days, ${total} in total`}
-        preserveAspectRatio="none"
       >
+        <defs>
+          <linearGradient id="zk-area-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--viz-series)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="var(--viz-series)" stopOpacity="0.02" />
+          </linearGradient>
+        </defs>
+
         {ticks.map((t) => (
           <g key={t}>
             <line
@@ -79,13 +98,13 @@ export default function TrafficChart({ days }: { days: Day[] }) {
           </g>
         ))}
 
-        <path d={area} className="zk-area" />
+        <path d={area} fill="url(#zk-area-grad)" />
         <path d={line} className="zk-line" />
 
         {days.map((d, i) =>
           labelled.has(i) ? (
             <g key={d.date}>
-              <circle cx={x(i)} cy={y(d.views)} r={4} className="zk-dot" />
+              <circle cx={x(i)} cy={y(d.views)} r={4.5} className="zk-dot" />
               {showDate(i) && (
                 <text x={x(i)} y={H - 8} className="zk-axis" textAnchor={anchor(i)}>
                   {d.label}
@@ -95,7 +114,6 @@ export default function TrafficChart({ days }: { days: Day[] }) {
           ) : null
         )}
 
-        {/* Native tooltips: hover any day without shipping a JS layer. */}
         {days.map((d, i) => (
           <rect
             key={`hit-${d.date}`}
