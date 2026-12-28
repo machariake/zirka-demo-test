@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   compress: true,
   serverExternalPackages: ["exceljs"],
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Serve static /images/* and /uploads/* directly via Caddy + Cloudflare CDN
+    // instead of running CPU-heavy runtime sharp AVIF encoding inside the single
+    // Node.js server process (which caused timeouts and restarts under mobile bursts).
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

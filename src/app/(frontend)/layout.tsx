@@ -28,7 +28,7 @@ const urbanist = Urbanist({
  * Rebuilding at most once a minute means edits made in admin appear on the live
  * site shortly after saving, without a page hitting the database on every visit.
  */
-export const revalidate = 300;
+export const revalidate = 60;
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
