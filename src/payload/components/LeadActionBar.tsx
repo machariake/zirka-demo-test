@@ -1,14 +1,35 @@
 "use client";
 
 import { useId, useState } from "react";
-import { useAllFormFields, useAuth, useDocumentInfo } from "@payloadcms/ui";
+import { useAllFormFields, useAuth, useDocumentInfo, useForm } from "@payloadcms/ui";
 import { LEAD_STAGES } from "../fields/lead";
 
 type StatusNotice = { tone: "ok" | "error" | "info"; text: string } | null;
 
+type ActivityEntry = {
+  kind: "email" | "note";
+  meta: string | null;
+  subject: string | null;
+  body: string;
+};
+
 const US_TZ = "America/New_York";
 
-const cleanDigits = (raw: string) => raw.replace(/\D/g, "");
+/**
+ * Normalize phone numbers for WhatsApp (wa.me), Call (tel:+), and SMS (sms:+).
+ * Zirka is based in Atlanta, GA — if a US client enters a standard 10-digit
+ * North American number without a country code (e.g. (678) 555-1234), prepend 1.
+ * International numbers with + or country codes pass through untouched.
+ */
+const normalizeDialDigits = (raw: string): string => {
+  const trimmed = raw.trim();
+  const digits = trimmed.replace(/\D/g, "");
+  if (!digits) return "";
+  if (!trimmed.startsWith("+") && /^[2-9]\d{9}$/.test(digits)) {
+    return `1${digits}`;
+  }
+  return digits;
+};
 
 const normalizeUrl = (raw: string) => {
   const trimmed = raw.trim();
@@ -62,17 +83,50 @@ const formatFollowUp = (iso: string): { label: string; overdue: boolean } | null
   return { label, overdue: d.getTime() <= endOfToday.getTime() };
 };
 
+const parseActivity = (raw: string): ActivityEntry[] => {
+  const trimmed = raw.trim();
+  if (!trimmed) return [];
+  return trimmed
+    .split(/\r?\n\s*---\s*\r?\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) => {
+      const lines = block.split(/\r?\n/);
+      let meta: string | null = null;
+      let kind: "email" | "note" = "note";
+      let subject: string | null = null;
+      let idx = 0;
+
+      const headerMatch = lines[0]?.match(/^\[(.+?)\]$/);
+      if (headerMatch) {
+        meta = headerMatch[1];
+        if (/email sent/i.test(meta)) kind = "email";
+        idx = 1;
+      }
+
+      if (lines[idx] && /^Subject:\s*/i.test(lines[idx])) {
+        subject = lines[idx].replace(/^Subject:\s*/i, "").trim();
+        kind = "email";
+        idx += 1;
+      }
+
+      const body = lines.slice(idx).join("\n").trim();
+      return { kind, meta, subject, body: body || block };
+    });
+};
+
 /**
  * Executive Lead Workspace at the top of every Enquiry and Quote Request detail page:
  * - Dark-emerald branded profile header with avatar, received timestamp, stage & contact chips
- * - Full readable client message box right above the fold
- * - 1-click outreach actions (Direct Email, Email App, WhatsApp, Call, Website, Copy, Print, Archive)
+ * - Clean Client Message reader with copy action
+ * - 1-click outreach actions (Direct Email with BCC, Email App, WhatsApp, Text/SMS, Call, Copy, Print, Close/Reopen)
  * - Horizontal pipeline stepper + follow-up presets + instant timestamped Quick Note composer
- * - Built-in direct email reply composer with editable templates
+ * - Chronological Activity & Sent Replies timeline
  */
 export default function LeadActionBar() {
   const { id, collectionSlug, data, initialData } = useDocumentInfo();
   const { user } = useAuth<{ name?: string | null; email?: string | null }>();
+  const { setModified } = useForm();
   const col = collectionSlug === "quotes" ? "quotes" : "submissions";
 
   const [fields, dispatch] = useAllFormFields();
@@ -91,7 +145,8 @@ export default function LeadActionBar() {
     notes: String(fields?.notes?.value ?? ""),
     status: String(fields?.status?.value ?? "new"),
     followUp: String(fields?.followUp?.value ?? ""),
-    dealValue: fields?.dealValue?.value != null && fields?.dealValue?.value !== "" ? Number(fields.dealValue.value) : null,
+    dealValue:
+      fields?.dealValue?.value != null && fields?.dealValue?.value !== "" ? Number(fields.dealValue.value) : null,
   };
 
   const [composerOpen, setComposerOpen] = useState(false);
@@ -101,6 +156,7 @@ export default function LeadActionBar() {
   const [sending, setSending] = useState(false);
   const [savingQuick, setSavingQuick] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedMsg, setCopiedMsg] = useState(false);
   const [notice, setNotice] = useState<StatusNotice>(null);
 
   const composerId = useId();
@@ -110,15 +166,19 @@ export default function LeadActionBar() {
 
   if (!id) return null;
 
-  const createdAt = (data as Record<string, unknown> | undefined)?.createdAt ?? (initialData as Record<string, unknown> | undefined)?.createdAt;
+  const createdAt =
+    (data as Record<string, unknown> | undefined)?.createdAt ??
+    (initialData as Record<string, unknown> | undefined)?.createdAt;
   const receivedLabel = formatReceived(createdAt);
   const followUpInfo = formatFollowUp(lead.followUp);
+  const activity = parseActivity(lead.notes);
+  const repliedCount = activity.filter((e) => e.kind === "email").length;
 
   const firstName = lead.name.trim().split(/\s+/)[0] || "there";
   const isAudit = col === "submissions" && lead.kind === "audit";
   const stages = col === "quotes" ? LEAD_STAGES.quote : LEAD_STAGES.enquiry;
   const currentStageLabel = stages.find((s) => s.value === lead.status)?.label ?? lead.status;
-  const phoneDigits = cleanDigits(lead.phone);
+  const phoneDigits = normalizeDialDigits(lead.phone);
   const websiteHref = normalizeUrl(lead.website);
 
   const defaultSubject = isAudit
@@ -181,6 +241,7 @@ export default function LeadActionBar() {
       for (const [path, value] of Object.entries(patch)) {
         dispatch({ type: "UPDATE", path, value });
       }
+      setModified?.(false);
       setNotice({ tone: "ok", text: successText });
     } catch {
       setNotice({ tone: "error", text: "Network error — could not save change." });
@@ -215,7 +276,7 @@ export default function LeadActionBar() {
     const who = user?.name?.trim() || user?.email?.trim() || "Staff";
     const entry = `[${stamp} ET — ${who}]\n${trimmed}`;
     const nextNotes = lead.notes.trim() ? `${entry}\n\n---\n\n${lead.notes.trim()}` : entry;
-    await quickPatch({ notes: nextNotes }, "Note added and saved.");
+    await quickPatch({ notes: nextNotes }, "Note added to Activity.");
     setQuickNote("");
   };
 
@@ -242,7 +303,8 @@ export default function LeadActionBar() {
       }
       if (resData.status) dispatch({ type: "UPDATE", path: "status", value: resData.status });
       if (typeof resData.notes === "string") dispatch({ type: "UPDATE", path: "notes", value: resData.notes });
-      setNotice({ tone: "ok", text: resData.message ?? "Email sent and logged to Notes." });
+      setModified?.(false);
+      setNotice({ tone: "ok", text: resData.message ?? "Email sent and logged to Activity." });
       setComposerOpen(false);
       setReplyBody("");
     } catch {
@@ -263,7 +325,18 @@ export default function LeadActionBar() {
     }
   };
 
-  const waText = encodeURIComponent(
+  const copyMessage = async () => {
+    if (!lead.message.trim()) return;
+    try {
+      await navigator.clipboard.writeText(lead.message.trim());
+      setCopiedMsg(true);
+      window.setTimeout(() => setCopiedMsg(false), 2000);
+    } catch {
+      setNotice({ tone: "info", text: "Could not copy message." });
+    }
+  };
+
+  const outreachGreeting = encodeURIComponent(
     `Hi ${firstName}, thanks for reaching out to Zirka Digital Solutions${lead.company ? ` about ${lead.company}` : ""}! When is a good time to chat?`
   );
   const mailtoHref = lead.email
@@ -329,6 +402,14 @@ export default function LeadActionBar() {
           >
             {currentStageLabel}
           </span>
+          {repliedCount > 0 && (
+            <span className="zk-lead-replied-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              {repliedCount === 1 ? "1 reply sent" : `${repliedCount} replies sent`}
+            </span>
+          )}
           {followUpInfo && (
             <span className={`zk-lead-followup-badge${followUpInfo.overdue ? " is-overdue" : ""}`}>
               {followUpInfo.overdue ? `Follow-up due (${followUpInfo.label})` : `Follow-up: ${followUpInfo.label}`}
@@ -342,15 +423,20 @@ export default function LeadActionBar() {
         <div className="zk-lead-message">
           <div className="zk-lead-message__head">
             <span>Client Message</span>
-            <span className="zk-lead-message__meta">
-              {lead.message.trim().split(/\s+/).length} words
-            </span>
+            <div className="zk-lead-message__tools">
+              <span className="zk-lead-message__meta">
+                {lead.message.trim().split(/\s+/).length} words
+              </span>
+              <button type="button" className="zk-lead-copy-mini" onClick={copyMessage}>
+                {copiedMsg ? "Copied ✓" : "Copy text"}
+              </button>
+            </div>
           </div>
           <div className="zk-lead-message__body">{lead.message.trim()}</div>
         </div>
       )}
 
-      {/* Primary outreach & utility bar */}
+      {/* Primary outreach, reply composer, pipeline & activity */}
       <div className="zk-lead-panel">
         <div className="zk-lead-bar__actions">
           {lead.email && (
@@ -361,13 +447,20 @@ export default function LeadActionBar() {
               aria-controls={composerId}
               onClick={openComposer}
             >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M4 6h16v12H4z" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
               {composerOpen ? "Close Reply Box" : "Reply by Email"}
             </button>
           )}
 
           {mailtoHref && (
             <a className="zk-lead-btn" href={mailtoHref}>
-              Open Email App
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              Email App
             </a>
           )}
 
@@ -375,13 +468,25 @@ export default function LeadActionBar() {
             <>
               <a
                 className="zk-lead-btn zk-lead-btn--wa"
-                href={`https://wa.me/${phoneDigits}?text=${waText}`}
+                href={`https://wa.me/${phoneDigits}?text=${outreachGreeting}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z" />
+                </svg>
                 WhatsApp
               </a>
+              <a className="zk-lead-btn" href={`sms:+${phoneDigits}?&body=${outreachGreeting}`}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                Text / SMS
+              </a>
               <a className="zk-lead-btn" href={`tel:+${phoneDigits}`}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L9 10.7a16 16 0 0 0 4.3 4.3l1.25-1.26a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92Z" />
+                </svg>
                 Call
               </a>
             </>
@@ -402,7 +507,7 @@ export default function LeadActionBar() {
             Print / PDF
           </button>
 
-          {!isClosed && (
+          {!isClosed ? (
             <button
               type="button"
               className="zk-lead-btn zk-lead-btn--danger"
@@ -411,6 +516,15 @@ export default function LeadActionBar() {
               title="Close or dismiss spam / non-fit enquiries in one click"
             >
               Close / Dismiss
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="zk-lead-btn zk-lead-btn--reopen"
+              disabled={savingQuick}
+              onClick={() => quickPatch({ status: "open" }, "Lead reopened (In conversation).")}
+            >
+              Reopen Lead
             </button>
           )}
         </div>
@@ -463,16 +577,16 @@ export default function LeadActionBar() {
                 onClick={sendDirectReply}
                 disabled={sending}
               >
-                {sending ? "Sending…" : "Send Email & Log to Notes"}
+                {sending ? "Sending…" : "Send Email & Log to Activity"}
               </button>
               <span className="zk-reply-box__hint">
-                Sends via your configured Zirka mail server, logs to Notes, and moves New → Contacted.
+                Sends from info@zirkadigitalsolutions.com, sends a BCC copy to your inbox so client replies stay in one Gmail thread, and moves New → Contacted.
               </span>
             </div>
           </div>
         )}
 
-        {/* Horizontal pipeline stepper */}
+        {/* Horizontal pipeline stepper & follow-up controls */}
         <div className="zk-lead-bar__workflow">
           <div className="zk-stepper" role="group" aria-label="Pipeline stage">
             {stages.map((s, idx) => {
@@ -485,7 +599,9 @@ export default function LeadActionBar() {
                   className={`zk-step-btn${active ? " is-active" : ""}${s.value === "won" ? " is-won" : ""}${s.value === "closed" ? " is-closed" : ""}`}
                   onClick={() => quickPatch({ status: s.value }, `Stage updated to ${s.label}.`)}
                 >
-                  <span className="zk-step-btn__num" aria-hidden="true">{idx + 1}</span>
+                  <span className="zk-step-btn__num" aria-hidden="true">
+                    {idx + 1}
+                  </span>
                   <span>{s.label}</span>
                 </button>
               );
@@ -526,7 +642,7 @@ export default function LeadActionBar() {
                     saveQuickNote();
                   }
                 }}
-                placeholder="Add a quick internal note (e.g. Left voicemail, Domain spam pitch)…"
+                placeholder="Add a quick internal note (e.g. Left voicemail, Cold pitch)…"
                 maxLength={600}
               />
               <button
@@ -540,6 +656,35 @@ export default function LeadActionBar() {
             </div>
           </div>
         </div>
+
+        {/* Chronological Activity & Sent Replies timeline */}
+        {activity.length > 0 && (
+          <div className="zk-activity" aria-label="Activity and sent replies">
+            <div className="zk-activity__head">
+              <span>Activity &amp; Sent Replies</span>
+              <span className="zk-activity__count">
+                {activity.length} {activity.length === 1 ? "entry" : "entries"}
+              </span>
+            </div>
+            <div className="zk-activity__list">
+              {activity.map((entry, idx) => (
+                <article
+                  key={`${entry.meta ?? "entry"}-${idx}`}
+                  className={`zk-activity-item zk-activity-item--${entry.kind}`}
+                >
+                  <div className="zk-activity-item__top">
+                    <span className={`zk-activity-pill zk-activity-pill--${entry.kind}`}>
+                      {entry.kind === "email" ? "Email sent" : "Internal note"}
+                    </span>
+                    {entry.meta && <span className="zk-activity-item__meta">{entry.meta}</span>}
+                  </div>
+                  {entry.subject && <div className="zk-activity-item__subject">{entry.subject}</div>}
+                  <div className="zk-activity-item__body">{entry.body}</div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
 
         {notice && (
           <p className={`zk-lead-notice zk-lead-notice--${notice.tone}`} role="status" aria-live="polite">

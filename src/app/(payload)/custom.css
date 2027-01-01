@@ -3273,6 +3273,19 @@ html[data-theme="dark"] .zk-lead-notice--error { color: #fca5a5; }
   color: rgba(246, 243, 234, 0.8);
 }
 
+.zk-lead-replied-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.42);
+  color: #bbf7d0;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
 .zk-lead-followup-badge {
   padding: 3px 10px;
   border-radius: 999px;
@@ -3301,12 +3314,153 @@ html[data-theme="dark"] .zk-lead-notice--error { color: #fca5a5; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   margin-bottom: 10px;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--zk-copper);
+}
+
+.zk-lead-message__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zk-lead-copy-mini {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-elevation-200);
+  background: var(--theme-elevation-0);
+  color: var(--theme-elevation-700);
+  font: 600 11px var(--zk-sans);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.zk-lead-copy-mini:hover {
+  border-color: var(--zk-copper);
+  color: var(--zk-copper);
+}
+
+.zk-lead-btn--reopen {
+  margin-left: auto;
+  border-color: rgba(22, 163, 74, 0.4);
+  background: rgba(22, 163, 74, 0.08);
+  color: #166534;
+}
+
+.zk-lead-btn--reopen:hover:not(:disabled) {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.16);
+}
+
+html[data-theme="dark"] .zk-lead-btn--reopen {
+  color: #86efac;
+}
+
+/* Activity & Sent Replies Timeline */
+.zk-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--theme-elevation-100);
+}
+
+.zk-activity__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zk-copper);
+}
+
+.zk-activity__count {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--theme-elevation-550);
+}
+
+.zk-activity__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zk-activity-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-50);
+}
+
+.zk-activity-item--email {
+  border-left: 3px solid #166534;
+  background: linear-gradient(180deg, rgba(22, 163, 74, 0.04) 0%, transparent 100%), var(--theme-elevation-50);
+}
+
+.zk-activity-item--note {
+  border-left: 3px solid var(--zk-copper);
+}
+
+.zk-activity-item__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zk-activity-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.zk-activity-pill--email {
+  background: rgba(22, 163, 74, 0.14);
+  color: #166534;
+}
+
+.zk-activity-pill--note {
+  background: rgba(184, 115, 51, 0.14);
+  color: #9c5c33;
+}
+
+html[data-theme="dark"] .zk-activity-pill--email { color: #86efac; }
+html[data-theme="dark"] .zk-activity-pill--note { color: #f0bc8d; }
+
+.zk-activity-item__meta {
+  font-size: 12px;
+  color: var(--theme-elevation-600);
+}
+
+.zk-activity-item__subject {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--theme-elevation-900);
+}
+
+.zk-activity-item__body {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--theme-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .zk-lead-message__meta {
@@ -3603,7 +3757,8 @@ html[data-theme="dark"] .zk-step-btn.is-active:not(.is-won):not(.is-closed) .zk-
     min-height: 44px;
   }
 
-  .zk-lead-btn--danger {
+  .zk-lead-btn--danger,
+  .zk-lead-btn--reopen {
     margin-left: 0;
     grid-column: 1 / -1;
   }

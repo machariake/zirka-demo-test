@@ -33,6 +33,12 @@ import { revalidateSiteEndpoint } from "./payload/revalidate";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
+/** Hide the developer-only raw JSON "API" tab across all Admin collections and globals. */
+const hideApiTab = <T extends { admin?: Record<string, unknown> }>(item: T): T => ({
+  ...item,
+  admin: { ...item.admin, hideAPIURL: true },
+});
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -77,8 +83,8 @@ export default buildConfig({
     Values,
     Users,
     PageViews,
-  ],
-  globals: [SiteSettings, Features, BookingSettings],
+  ].map(hideApiTab),
+  globals: [SiteSettings, Features, BookingSettings].map(hideApiTab),
   // Daily scheduled digest + instant admin cache refresh endpoint.
   endpoints: [dailyCron, revalidateSiteEndpoint],
   email: emailAdapter,

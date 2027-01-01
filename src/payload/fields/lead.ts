@@ -84,11 +84,21 @@ export const leadFields = (stages: { label: string; value: string }[]): Field[] 
     },
   },
   {
-    name: "notes",
-    type: "textarea",
+    type: "collapsible",
+    label: "Raw activity & notes log (advanced edit)",
     admin: {
-      description: "Internal only, never shown on the website. Calls, what was agreed, next steps.",
-      rows: 6,
+      initCollapsed: true,
+      description: "Replies and notes are shown nicely in the Activity timeline above. Expand here only to manually edit or clean up past entries.",
     },
+    fields: [
+      {
+        name: "notes",
+        type: "textarea",
+        admin: {
+          description: "Internal only, never shown on the website. Calls, what was agreed, next steps.",
+          rows: 6,
+        },
+      },
+    ],
   },
 ];

@@ -115,10 +115,10 @@ export const Submissions: CollectionConfig = {
     },
     {
       type: "collapsible",
-      label: "Contact & enquiry fields",
+      label: "Edit contact & submission details",
       admin: {
-        initCollapsed: false,
-        description: "Edit contact details, budget, website, or message if needed.",
+        initCollapsed: true,
+        description: "All details are displayed in the workspace above. Expand only if you need to correct a typo.",
       },
       fields: [
         {

@@ -73,11 +73,17 @@ export const leadReplyEndpoint = (collection: "submissions" | "quotes"): Endpoin
       .map((p) => `<p style="margin:0 0 14px">${escapeHtml(p).replace(/\r?\n/g, "<br/>")}</p>`)
       .join("");
 
+    const copyInbox =
+      mail.replyToInbox && mail.replyToInbox.toLowerCase() !== to.toLowerCase()
+        ? mail.replyToInbox
+        : undefined;
+
     try {
       await mail.send({
         to,
         subject,
-        replyTo: mail.teamInbox ?? undefined,
+        replyTo: mail.replyToInbox ?? undefined,
+        bcc: copyInbox,
         html: `
           <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#0e2a20;max-width:580px">
             ${paragraphs}
@@ -121,14 +127,16 @@ export const leadReplyEndpoint = (collection: "submissions" | "quotes"): Endpoin
       req.payload.logger.error({ err, collection, id }, "Email sent but could not update notes/stage");
     }
 
+    const copyNote = copyInbox ? ` (copy BCC'd to ${copyInbox})` : "";
     return Response.json({
       ok: true,
       status: nextStatus,
       notes: nextNotes,
+      bccInbox: copyInbox ?? null,
       message:
         doc.status === "new"
-          ? `Sent to ${to}, logged to Notes, and stage updated to Contacted.`
-          : `Sent to ${to} and logged to Notes.`,
+          ? `Sent to ${to}${copyNote}, logged to Activity, and stage updated to Contacted.`
+          : `Sent to ${to}${copyNote} and logged to Activity.`,
     });
   },
 });

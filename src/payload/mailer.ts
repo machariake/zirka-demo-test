@@ -16,6 +16,7 @@ export type Mail = {
   subject: string;
   html: string;
   replyTo?: string;
+  bcc?: string | string[];
   attachments?: { filename: string; content: string; contentType: string }[];
 };
 
@@ -45,6 +46,12 @@ export async function mailSetup(payload: Payload) {
       ? f.notifyEmail || null
       : null
     : process.env.NOTIFY_EMAIL || null;
+  const replyToInbox =
+    f.notifyEmail?.trim() ||
+    f.fromAddress?.trim() ||
+    process.env.NOTIFY_EMAIL?.trim() ||
+    process.env.EMAIL_FROM?.trim() ||
+    null;
 
   const send = async (mail: Mail) => {
     if (adminSmtp) {
@@ -65,5 +72,5 @@ export async function mailSetup(payload: Payload) {
     }
   };
 
-  return { teamInbox, send, adminSmtp };
+  return { teamInbox, replyToInbox, send, adminSmtp };
 }

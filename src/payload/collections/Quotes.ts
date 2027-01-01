@@ -94,8 +94,11 @@ export const Quotes: CollectionConfig = {
     },
     {
       type: "collapsible",
-      label: "Contact & quote fields",
-      admin: { initCollapsed: false },
+      label: "Edit contact & quote details",
+      admin: {
+        initCollapsed: true,
+        description: "All details are displayed in the workspace above. Expand only if you need to edit a field.",
+      },
       fields: [
         {
           type: "row",
